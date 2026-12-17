@@ -237,7 +237,7 @@ The site is configured to deploy to Cloudflare Pages:
 
 1. Build occurs via `npm run build` (outputs to `dist/`)
 2. Cloudflare adapter optimizes for Pages platform
-3. Deploy with `npm run deploy` or via Git integration
+3. Deploy with `npm run deploy`, or automatically: the GitHub Actions workflow `.github/workflows/deploy.yml` deploys every push to `main` (it needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets) and runs a build check on pull requests
 4. Custom domain and SSL are configured through Cloudflare dashboard
 
 ## Technical Notes
