@@ -1,0 +1,39 @@
+---
+import { STRIPE_DONATION_LINK } from "../config/donation";
+
+interface Props {
+    heading?: string;
+    description?: string;
+    background?: string;
+}
+
+const {
+    heading = "Make a Donation",
+    description = "Want to give without becoming a member? Make a one-time gift in any amount. At checkout you can direct your gift to the General Fund, the Samuel Rife Memorial Scholarship, or another purpose.",
+    background = "bg-gray-50",
+} = Astro.props;
+---
+
+{
+    STRIPE_DONATION_LINK && (
+        <section id="stripe-donate" class:list={["py-12 md:py-16 rounded-2xl my-12", background]}>
+            <div class="max-w-2xl mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-semibold mb-4 text-primary-600">
+                    {heading}
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">{description}</p>
+                <a
+                    href={STRIPE_DONATION_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block bg-primary-600 text-white px-8 md:px-12 py-3 rounded-lg text-base md:text-lg font-semibold transition-all duration-200 hover:bg-primary-700 hover:-translate-y-0.5 hover:shadow-custom-lg"
+                >
+                    Donate
+                </a>
+                <p class="text-sm text-gray-600 italic mt-6">
+                    Green Schools Foundation is a 501(c)(3) non-profit organization. Donations are tax-deductible to the extent allowed by law.
+                </p>
+            </div>
+        </section>
+    )
+}
